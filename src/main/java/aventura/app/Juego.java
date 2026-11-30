@@ -39,6 +39,7 @@ public class Juego {
     // Variable que guarda la posición actual del jugador
     private static int habitacionActual = 0; // Empezamos en la primera habitación
 
+
     // --- FIN DE LA DEFINICIÓN DE DATOS ---
 
 
@@ -57,11 +58,20 @@ public class Juego {
 
 
         // TODO 2: Iniciar el bucle principal del juego (game loop)
-        while (jugando) {
+        do {
 
             // TODO 3: Leer el comando del usuario por teclado
-            System.out.print("\n> ");
-            //String comando = ...;
+            System.out.print("Que quieres hacer?");
+
+
+            System.out.println("1.Ir a la habitacion de la derecha");
+            System.out.println("2.Ir a la habitacion de la izquierda");
+            System.out.println("3.Ayuda");
+            System.out.println("4.Mirar");
+            System.out.println("5.Inventario");
+            System.out.println("6.Coger objeto");
+            System.out.println("7.Salir");
+            int comando = scanner.nextInt();
 
             /*
             TODO 4: Crear un 'switch' o una estructura 'if-else if'
@@ -69,9 +79,39 @@ public class Juego {
              Debe gestionar como mínimo: "ayuda", "mirar", "inventario",
              "ir derecha", "ir izquierda", "coger [objeto]" y "salir".
              */
+            switch (comando){
+                case 1:
+                    System.out.println("Has entrado en la habitacion de la derecha");
+                    break;
 
+                case 2:
+                    System.out.println("Has entrado en la habitacion de la izquierda");
+                    break;
 
-        }
+                case 3:
+                    System.out.println("Este es el menú de ayuda");
+
+                    break;
+
+                case 4:
+                    System.out.println("Mira");
+
+                    break;
+
+                case 5:
+                    System.out.println("Este es tu inventario");
+                    break;
+
+                case 6:
+                    System.out.println("¿Que objeto quieres coger?");
+                    break;
+
+                case 7:
+                    System.out.println("Adios");
+                    break;
+            }
+
+        } while(jugando);
 
         System.out.println("¡Gracias por jugar!");
         scanner.close();
