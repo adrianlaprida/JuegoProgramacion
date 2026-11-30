@@ -12,14 +12,14 @@ public class Juego {
     // --- NÚCLEO: Definición de Datos (FASE 1) ---
     // Esta parte os la damos HECHA. Es el "contrato" del núcleo.
 
-    private static String descripcionJuego = "No sabes qué ha pasado. Justo cuando terminabas las clases te quedaste el último como siempre recogiendo tus cosas. " +
-            "Pero algo pasó. Lo último que recuerdas es que sentiste mucho frío y todo se volvió oscuro. Ahora estás en tu clase, pero es de noche y el instituto está cerrado." +
-            "¿Nadie te ha visto? ¿Por qué las limpiadoras no te han despertado?";
+    private static String descripcionJuego = "Eres un Alumno de 1ºDAM, con mucho miedo al instituto, entras un día normal y corriente para dar clase de programación a primera hora con el Sr. Bermudo. " +
+            "Pero algo pasó. De repente suena la alarma de incendio el instituto y empieza a volverse un caos en absoluto, los niños empiezan a chillar, correr, volverse locos por los pasillos. " +
+            "Necesitas salir para sobrevivir, pero, Sr. Bermudo no te deja salir, dice que tiene que haber calma para que todo no se vuelva un caos, pero necesitas salir, asi que eliges huir por tu cuenta, y aquí empieza el juego...";
 
     // El mapa de habitaciones.
     // TODO: (Skin) ¡Rellenad esto con vuestras descripciones!
     private static String[] habitaciones = {
-            "Estás en tu aula, el aula 103. Hay una puerta a la DERECHA.",  // Posición 0
+            "Estás en tu aula, el aula de 1ºDAM. Hay una puerta a la DERECHA.",  // Posición 0
             //"Estás en el pasillo principal. Hay puertas a la DERECHA y a la IZQUIDA.", // Posición 1
             //"Estás en el aula 105. Hay una puerta a la IZQUIERDA y has visto una 'llave' en una mesa.", // Posición 2
             // Borra las habitaciones y escribe las tuyas
@@ -51,42 +51,17 @@ public class Juego {
         System.out.println("------------------------------------------");
 
         // TODO 1a: Muestra la descripción general del juego
-
-
+        String llamarDescripcionJuego = descripcionJuego;
         // TODO 1b: Muestra la descripción de la primera habitación
         // Pista: System.out.println(habitaciones[...]);
 
 
         // TODO 2: Iniciar el bucle principal del juego (game loop)
-        do {
+        while (jugando) {
 
             // TODO 3: Leer el comando del usuario por teclado
-            System.out.print("Que quieres hacer?");
-
-
-
-            System.out.println("4.Bermudito");
-
-            int comando = scanner.nextInt();
-
-            switch (comando){
-                case 1:
-                    System.out.println("1.Ir a la habitacion de la derecha");
-                    System.out.println("Has entrado en la habitacion de la derecha");
-                    break;
-
-                case 2:
-                    System.out.println("2.Ir a la habitacion de la izquierda");
-                    System.out.println("Has entrado en la habitacion de la izquierda");
-                    break;
-
-                case 3:
-                    System.out.println("3.Dejar de jugar");
-                    System.out.println("Gracias por jugar");
-                    break;
-            }
-
-
+            System.out.print("\n> ");
+            //String comando = ...;
 
             /*
             TODO 4: Crear un 'switch' o una estructura 'if-else if'
@@ -96,7 +71,7 @@ public class Juego {
              */
 
 
-        } while (jugando);
+        }
 
         System.out.println("¡Gracias por jugar!");
         scanner.close();
