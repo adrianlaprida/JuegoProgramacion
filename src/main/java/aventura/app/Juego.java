@@ -52,16 +52,41 @@ public class Juego {
 
         // TODO 1a: Muestra la descripción general del juego
 
+
         // TODO 1b: Muestra la descripción de la primera habitación
         // Pista: System.out.println(habitaciones[...]);
 
 
         // TODO 2: Iniciar el bucle principal del juego (game loop)
-        while (jugando) {
+        do {
 
             // TODO 3: Leer el comando del usuario por teclado
-            System.out.print("\n> ");
-            //String comando = ...;
+            System.out.print("Que quieres hacer?");
+
+
+
+            System.out.println("4.Bermudito");
+
+            int comando = scanner.nextInt();
+
+            switch (comando){
+                case 1:
+                    System.out.println("1.Ir a la habitacion de la derecha");
+                    System.out.println("Has entrado en la habitacion de la derecha");
+                    break;
+
+                case 2:
+                    System.out.println("2.Ir a la habitacion de la izquierda");
+                    System.out.println("Has entrado en la habitacion de la izquierda");
+                    break;
+
+                case 3:
+                    System.out.println("3.Dejar de jugar");
+                    System.out.println("Gracias por jugar");
+                    break;
+            }
+
+
 
             /*
             TODO 4: Crear un 'switch' o una estructura 'if-else if'
@@ -71,7 +96,7 @@ public class Juego {
              */
 
 
-        }
+        } while (jugando);
 
         System.out.println("¡Gracias por jugar!");
         scanner.close();
