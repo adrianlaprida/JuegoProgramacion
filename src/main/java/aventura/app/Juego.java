@@ -30,7 +30,7 @@ public class Juego {
     private static String[][] objetosMapa = {
             {"llave", "extintor"},          // Objetos en Habitación 0
             {"llave"},                      // Objetos en Habitación 1
-            {"martillo"},                   // Objetos en Habitación 2
+            {null},                   // Objetos en Habitación 2
     };
 
     // El inventario del jugador. Tamaño fijo.
