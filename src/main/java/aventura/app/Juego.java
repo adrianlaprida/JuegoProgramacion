@@ -12,16 +12,16 @@ public class Juego {
     // --- NÚCLEO: Definición de Datos (FASE 1) ---
     // Esta parte os la damos HECHA. Es el "contrato" del núcleo.
 
-    private static String descripcionJuego = "Eres un Alumno de 1ºDAM, con mucho miedo al instituto, entras un día normal y corriente para dar clase de programación a primera hora con el Sr. Bermudo. " +
+    private static String descripcionJuego = "Eres un Alumno de 1ºDAM, entras un día normal y corriente para dar clase de programación a primera hora con el Sr. Bermudo. " +
             "Pero algo pasó. De repente suena la alarma de incendio el instituto y empieza a volverse un caos en absoluto, los niños empiezan a chillar, correr, volverse locos por los pasillos. " +
             "Necesitas salir para sobrevivir, pero, Sr. Bermudo no te deja salir, dice que tiene que haber calma para que todo no se vuelva un caos, pero necesitas salir, asi que eliges huir por tu cuenta, y aquí empieza el juego...";
 
     // El mapa de habitaciones.
     // TODO: (Skin) ¡Rellenad esto con vuestras descripciones!
     private static String[] habitaciones = {
-            "Estás en tu aula, el aula de 1ºDAM. Hay una puerta a la DERECHA.",  // Posición 0
-            //"Estás en el pasillo principal. Hay puertas a la DERECHA y a la IZQUIDA.", // Posición 1
-            //"Estás en el aula 105. Hay una puerta a la IZQUIERDA y has visto una 'llave' en una mesa.", // Posición 2
+            "Estás en el aula de 1º DAM, hay una 'llave' y un 'extintor' para los incendios, sales de la clase y tienes una puerta a la DERECHA. ",  // Posición 0
+            "Bien, has entrado en x, no hay nadie, si miras bien verás unas 'llaves' colgando, recogelas, para abrir la puerta. ¡Mira!, hay una puerta a la izquierda, ¡corre entra!. ", // Posición 1
+            "Has entrado en recepción. Hay una puerta a la IZQUIERDA y tienes la llave que recogiste del aula de 1º DAM (es la llave maestra), utilizala para salir. ", // Posición 2
             // Borra las habitaciones y escribe las tuyas
     };
 
