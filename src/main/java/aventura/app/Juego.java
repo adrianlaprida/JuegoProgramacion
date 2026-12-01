@@ -89,7 +89,22 @@ public class Juego {
                     break;
 
                 case 3:
-                    System.out.println("Este es el menú de ayuda");
+
+                    System.out.println("-------------------------------------------------------------");
+                    System.out.println("                         MENU DE AYUDA                       ");
+                    System.out.println("-------------------------------------------------------------");
+                    System.out.println();
+                    System.out.println("OPCIONES DISPONIBLES");
+                    System.out.println();
+                    System.out.println(" ir a la derecha           - Vas a la habitación de la derecha");
+                    System.out.println(" ir a la izquierda         - Vas a la habitación de la izquierda");
+                    System.out.println(" mirar                     - Describe la sala y los objetos");
+                    System.out.println(" coger                     - Coges y guardas los objeto en tu inventario (5 items max)");
+                    System.out.println(" inventario                - Muestra los objetos que llevas en tu inventario");
+                    System.out.println(" salir                     - Terminas el juego");
+                    System.out.println();
+                    System.out.println("-------------------------------------------------------------");
+
 
                     break;
 
