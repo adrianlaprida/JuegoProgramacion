@@ -20,8 +20,8 @@ public class Juego {
     // TODO: (Skin) ¡Rellenad esto con vuestras descripciones!
     private static String[] habitaciones = {
             "Estás en el aula de 1º DAM, hay una 'llave' y un 'extintor' para los incendios, sales de la clase y tienes una puerta a la DERECHA. ",  // Posición 0
-            "Bien, has entrado en x, no hay nadie, si miras bien verás unas 'llaves' colgando, recogelas, para abrir la puerta. ¡Mira!, hay una puerta a la izquierda, ¡corre entra!. ", // Posición 1
-            "Has entrado en recepción. Hay una puerta a la IZQUIERDA y tienes la llave que recogiste del aula de 1º DAM (es la llave maestra), utilizala para salir. ", // Posición 2
+            "Bien, has entrado en x, no hay nadie, si miras bien verás unas 'llaves' colgando, recogelas, para abrir la puerta. ¡Mira!, hay una puerta a la IZQUIERDA, ¡corre entra!. ", // Posición 1
+            "Has entrado en recepción. Hay una puerta a la DERECHA y tienes la llave que recogiste del aula de 1º DAM (es la llave maestra), utilizala para salir. ", // Posición 2
             // Borra las habitaciones y escribe las tuyas
     };
 
