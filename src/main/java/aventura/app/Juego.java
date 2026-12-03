@@ -30,7 +30,7 @@ public class Juego {
     private static String[][] objetosMapa = {
             {"llave", "extintor"},          // Objetos en Habitación 0
             {"llave"},                      // Objetos en Habitación 1
-            {null},                   // Objetos en Habitación 2
+            {null},                         // Objetos en Habitación 2
     };
 
     // El inventario del jugador. Tamaño fijo.
@@ -54,7 +54,7 @@ public class Juego {
         // TODO 1a: Muestra la descripción general del juego
         String llamarDescripcionJuego = descripcionJuego;
         // TODO 1b: Muestra la descripción de la primera habitación
-        // Pista: System.out.println(habitaciones[...]);
+        System.out.println(habitaciones[0]);
 
 
         // TODO 2: Iniciar el bucle principal del juego (game loop)
@@ -79,7 +79,7 @@ public class Juego {
              Debe gestionar como mínimo: "ayuda", "mirar", "inventario",
              "ir derecha", "ir izquierda", "coger [objeto]" y "salir".
              */
-            switch (comando){
+            switch (comando) {
                 case 1:
                     System.out.println("Has entrado en la habitacion de la derecha");
                     break;
@@ -125,11 +125,12 @@ public class Juego {
                     break;
             }
 
-        } while(jugando);
+        } while (jugando);
 
         System.out.println("¡Gracias por jugar!");
         scanner.close();
     }
+
 
     /*
     (Opcional - Buenas Prácticas)
