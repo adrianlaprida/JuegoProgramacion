@@ -1,5 +1,6 @@
 package main.java.aventura.app;
 
+import java.util.Arrays;
 import java.util.Scanner;
 
 /**
@@ -146,6 +147,19 @@ public class Juego {
             System.out.println(habitaciones[habitacionActual]);
         } else {
             System.out.println("No puedes ir a la izquierda");
+        }
+    }
+
+    private static void mostrarInventario(String[] inventario){
+        boolean hayObjetos = false;
+        for (int i = 0; i < inventario.length; i++) {
+            if (inventario[i] != null){
+                System.out.println(Arrays.toString(inventario));
+                hayObjetos = true;
+            }
+        }
+        if (!hayObjetos){
+            System.out.println("El inventario esta vacio");
         }
     }
 
