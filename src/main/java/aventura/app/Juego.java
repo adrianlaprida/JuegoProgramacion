@@ -81,11 +81,11 @@ public class Juego {
              */
             switch (comando){
                 case 1:
-                    System.out.println("Has entrado en la habitacion de la derecha");
+                    posicionDerecha();
                     break;
 
                 case 2:
-                    System.out.println("Has entrado en la habitacion de la izquierda");
+                    posicionesIzquierda();
                     break;
 
                 case 3:
@@ -129,6 +129,24 @@ public class Juego {
 
         System.out.println("¡Gracias por jugar!");
         scanner.close();
+    }
+
+    static private void posicionDerecha() {
+        if (habitacionActual < habitaciones.length -1) {
+            habitacionActual++;
+            System.out.println(habitaciones[habitacionActual]);
+        } else {
+            System.out.println("No puedes ir a la derecha");
+        }
+    }
+
+    static private void posicionesIzquierda() {
+        if (habitacionActual > 0) {
+            habitacionActual--;
+            System.out.println(habitaciones[habitacionActual]);
+        } else {
+            System.out.println("No puedes ir a la izquierda");
+        }
     }
 
     /*
