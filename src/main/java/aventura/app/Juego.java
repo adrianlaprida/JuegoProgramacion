@@ -168,6 +168,15 @@ public class Juego {
         }
     }
 
+    private static void metodoMirar() {
+        for (int i = 0; i < objetosMapa[habitacionActual].length; i++) {
+            if (objetosMapa[habitacionActual][i] != null) {
+                System.out.println(objetosMapa[habitacionActual][i]);
+            }
+        }
+    }
+
+
     private static void cogerObjeto() {
         boolean hayObjetoEnLaHabitacion = false;
         for (int i = 0; i < objetosMapa[habitacionActual].length; i++) {
