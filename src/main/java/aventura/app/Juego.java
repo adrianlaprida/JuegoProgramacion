@@ -109,8 +109,7 @@ public class Juego {
                     break;
 
                 case 4:
-                    System.out.println("Mira");
-
+                    metodoMirar();
                     break;
 
                 case 5:
@@ -133,7 +132,7 @@ public class Juego {
     }
 
     static private void posicionDerecha() {
-        if (habitacionActual < habitaciones.length -1) {
+        if (habitacionActual < habitaciones.length - 1) {
             habitacionActual++;
             System.out.println(habitaciones[habitacionActual]);
         } else {
@@ -150,18 +149,27 @@ public class Juego {
         }
     }
 
-    private static void mostrarInventario(String[] inventario){
+    private static void mostrarInventario(String[] inventario) {
         boolean hayObjetos = false;
         for (int i = 0; i < inventario.length; i++) {
-            if (inventario[i] != null){
+            if (inventario[i] != null) {
                 System.out.println(Arrays.toString(inventario));
                 hayObjetos = true;
             }
         }
-        if (!hayObjetos){
+        if (!hayObjetos) {
             System.out.println("El inventario esta vacio");
         }
     }
+
+    private static void metodoMirar() {
+        for (int i = 0; i < objetosMapa[habitacionActual].length; i++) {
+            if (objetosMapa[habitacionActual][i] != null) {
+                System.out.println(objetosMapa[habitacionActual][i]);
+            }
+        }
+    }
+
 
     /*
     (Opcional - Buenas Prácticas)
