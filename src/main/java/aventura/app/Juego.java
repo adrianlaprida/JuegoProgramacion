@@ -24,7 +24,7 @@ public class Juego {
     // TODO: (Skin) ¡Rellenad esto con vuestras descripciones!
     private static String[] habitaciones = {
             "Estás en el aula de 1º DAM, hay una 'llave' y un 'extintor' para los incendios, sales de la clase y tienes una puerta a la DERECHA. ",  // Posición 0
-            "Bien, has entrado en x, no hay nadie, si miras bien verás unas 'llaves' colgando, recogelas, para abrir la puerta. ¡Mira!, hay una puerta a la DERECHA y a la izquierda vuelves a la anterior habitación. ", // Posición 1
+            "Bien, has entrado en la habitacion de la derecha, no hay nadie, si miras bien verás unas 'llaves' colgando, recogelas, para abrir la puerta. ¡Mira!, hay una puerta a la DERECHA y a la izquierda vuelves a la anterior habitación. ", // Posición 1
             "Has entrado en recepción. Hay una puerta a la DERECHA y tienes la llave que recogiste del aula de 1º DAM (es la llave maestra), utilizala para salir. ", // Posición 2
             // Borra las habitaciones y escribe las tuyas
     };
@@ -32,7 +32,7 @@ public class Juego {
     // Los objetos que hay en cada habitación.
     // TODO: (Skin) Rellenad esto con vuestros objetos
     private static String[][] objetosMapa = {
-            {"llave", "extintor"},          // Objetos en Habitación 0
+            {"llaveDorada", "extintor"},          // Objetos en Habitación 0
             {"llave"},                      // Objetos en Habitación 1
             {null},                         // Objetos en Habitación 2
     };
@@ -52,20 +52,19 @@ public class Juego {
         // Puedes utilizar la clase MiEntradaSalida, que viviría en el paquete io
         boolean jugando = true;
 
-        System.out.println("¡Bienvenido a 'TU PROPIA AVENTURA'!");
+        System.out.println("¡Huye de Bermudito'!");
         System.out.println("------------------------------------------");
 
         // TODO 1a: Muestra la descripción general del juego
         String llamarDescripcionJuego = descripcionJuego;
+        System.out.println(descripcionJuego);
         // TODO 1b: Muestra la descripción de la primera habitación
         System.out.println(habitaciones[0]);
 
 
         // TODO 2: Iniciar el bucle principal del juego (game loop)
-        do {
-
+        while (jugando){
             // TODO 3: Leer el comando del usuario por teclado
-            System.out.println("Que quieres hacer?");
 
 
             System.out.println("1.Ir a la habitacion de la derecha");
@@ -75,7 +74,8 @@ public class Juego {
             System.out.println("5.Inventario");
             System.out.println("6.Coger objeto");
             System.out.println("7.Salir");
-            int comando = scanner.nextInt();
+            System.out.print("Que quieres hacer?: ");
+            int comando = Integer.parseInt(scanner.nextLine());
 
             /*
             TODO 4: Crear un 'switch' o una estructura 'if-else if'
@@ -121,19 +121,19 @@ public class Juego {
                     break;
 
                 case 6:
-                    System.out.println("¿Que objeto quieres coger?");
                     cogerObjeto();
                     break;
 
                 case 7:
                     System.out.println("Adios");
+                    jugando = false;
                     break;
             }
 
-        } while (jugando);
-
+        }
         System.out.println("¡Gracias por jugar!");
         scanner.close();
+
     }
 
     static private void posicionDerecha() {
@@ -168,6 +168,7 @@ public class Juego {
     }
 
     private static void metodoMirar() {
+        System.out.println(habitaciones[habitacionActual]);
         for (int i = 0; i < objetosMapa[habitacionActual].length; i++) {
             if (objetosMapa[habitacionActual][i] != null) {
                 System.out.println(objetosMapa[habitacionActual][i]);
@@ -178,6 +179,7 @@ public class Juego {
 
     private static void cogerObjeto() {
         boolean hayObjetoEnLaHabitacion = false;
+        boolean objetoEncontrado = false;
         for (int i = 0; i < objetosMapa[habitacionActual].length; i++) {
 
             if (objetosMapa[habitacionActual][i] != null) {
@@ -191,17 +193,25 @@ public class Juego {
         if (hayObjetoEnLaHabitacion) {
             int contadorInventario = 0;
             String objetoACoger;
+            System.out.println("Hay estos objetos");
+            for (int i = 0; i < objetosMapa[habitacionActual].length; i++) {
+                if (objetosMapa[habitacionActual][i] != null) {
+                    System.out.println(objetosMapa[habitacionActual][i]);
+                }
+            }
             System.out.println("¿Que objeto quieres coger?");
             objetoACoger = scanner.nextLine().toLowerCase(Locale.ROOT);
             for (int i = 0; i < objetosMapa[habitacionActual].length; i++) {
-                if (objetosMapa[habitacionActual][i].equals(objetoACoger) && contadorInventario !=5) {
-                    inventario[i] = (objetosMapa[habitacionActual][i]);
+                if (objetosMapa[habitacionActual][i].equalsIgnoreCase(objetoACoger) && contadorInventario !=5) {
+                    inventario[i] = objetoACoger;
                     objetosMapa[habitacionActual][i] = null;
                     System.out.println("El objeto " + objetoACoger + " esta en tu inventario");
                     contadorInventario++;
-                } else {
-                    System.out.println("El objeto no existe");
+                    objetoEncontrado = true;
                 }
+            }
+            if (!objetoEncontrado) {
+                System.out.println("El objeto no existe");
             }
         }
     }
