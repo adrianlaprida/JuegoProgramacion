@@ -1,6 +1,9 @@
 package main.java.aventura.app;
 
+import com.sun.source.doctree.EscapeTree;
+
 import java.util.Arrays;
+import java.util.Locale;
 import java.util.Scanner;
 
 /**
@@ -43,10 +46,10 @@ public class Juego {
 
     // --- FIN DE LA DEFINICIÓN DE DATOS ---
 
+    static Scanner scanner = new Scanner(System.in);
 
     public static void main(String[] args) {
         // Puedes utilizar la clase MiEntradaSalida, que viviría en el paquete io
-        Scanner scanner = new Scanner(System.in);
         boolean jugando = true;
 
         System.out.println("¡Bienvenido a 'TU PROPIA AVENTURA'!");
@@ -62,7 +65,7 @@ public class Juego {
         do {
 
             // TODO 3: Leer el comando del usuario por teclado
-            System.out.print("Que quieres hacer?");
+            System.out.println("Que quieres hacer?");
 
 
             System.out.println("1.Ir a la habitacion de la derecha");
@@ -115,10 +118,12 @@ public class Juego {
 
                 case 5:
                     System.out.println("Este es tu inventario");
+                    mostrarInventario(inventario);
                     break;
 
                 case 6:
                     System.out.println("¿Que objeto quieres coger?");
+                    cogerObjeto();
                     break;
 
                 case 7:
@@ -133,7 +138,7 @@ public class Juego {
     }
 
     static private void posicionDerecha() {
-        if (habitacionActual < habitaciones.length -1) {
+        if (habitacionActual < habitaciones.length - 1) {
             habitacionActual++;
             System.out.println(habitaciones[habitacionActual]);
         } else {
@@ -150,16 +155,46 @@ public class Juego {
         }
     }
 
-    private static void mostrarInventario(String[] inventario){
+    private static void mostrarInventario(String[] inventario) {
         boolean hayObjetos = false;
         for (int i = 0; i < inventario.length; i++) {
-            if (inventario[i] != null){
+            if (inventario[i] != null) {
                 System.out.println(Arrays.toString(inventario));
                 hayObjetos = true;
             }
         }
-        if (!hayObjetos){
+        if (!hayObjetos) {
             System.out.println("El inventario esta vacio");
+        }
+    }
+
+    private static void cogerObjeto() {
+        boolean hayObjetoEnLaHabitacion = false;
+        for (int i = 0; i < objetosMapa[habitacionActual].length; i++) {
+
+            if (objetosMapa[habitacionActual][i] != null) {
+
+                hayObjetoEnLaHabitacion = true;
+
+            } else {
+                System.out.println("No hay objeto en la habitacion");
+            }
+        }
+        if (hayObjetoEnLaHabitacion) {
+            int contadorInventario = 0;
+            String objetoACoger;
+            System.out.println("¿Que objeto quieres coger?");
+            objetoACoger = scanner.nextLine().toLowerCase(Locale.ROOT);
+            for (int i = 0; i < objetosMapa[habitacionActual].length; i++) {
+                if (objetosMapa[habitacionActual][i].equals(objetoACoger) && contadorInventario !=5) {
+                    inventario[i] = (objetosMapa[habitacionActual][i]);
+                    objetosMapa[habitacionActual][i] = null;
+                    System.out.println("El objeto " + objetoACoger + " esta en tu inventario");
+                    contadorInventario++;
+                } else {
+                    System.out.println("El objeto no existe");
+                }
+            }
         }
     }
 
