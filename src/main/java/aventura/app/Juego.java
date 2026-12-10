@@ -112,8 +112,7 @@ public class Juego {
                     break;
 
                 case 4:
-                    System.out.println("Mira");
-
+                    metodoMirar();
                     break;
 
                 case 5:
